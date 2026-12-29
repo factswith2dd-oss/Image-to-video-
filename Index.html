@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image To Video AI</title>
+<style>
+body{background:#101522;color:white;font-family:Arial;text-align:center;padding:20px}
+.box{background:#1c2638;padding:20px;border-radius:15px;margin-top:25px}
+button{background:#1677ff;color:white;border:0;padding:14px;border-radius:10px;margin:10px;width:90%;font-size:16px}
+img{max-width:100%;margin-top:15px;border-radius:12px}
+select,input{padding:12px;margin:10px;width:90%;border-radius:8px}
+</style>
+</head>
+<body>
+<h2>🎬 Image To Video AI</h2>
+<div class="box">
+<h3>Upload Your Image</h3>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+<h3>Animation Style</h3>
+<select id="style">
+<option>2D Cartoon</option>
+<option>Cinematic</option>
+<option>Realistic</option>
+</select>
+<h3>Video Duration</h3>
+<select id="duration">
+<option>5 Seconds</option>
+<option>8 Seconds</option>
+<option>10 Seconds</option>
+</select>
+<button onclick="previewImage()">Preview Image</button>
+<p id="status">Ready to create animation</p>
+</div>
+<script>
+function previewImage(){
+let file=document.getElementById("photo").files[0];
+if(!file){alert("Please upload an image");return;}
+document.getElementById("preview").src=URL.createObjectURL(file);
+document.getElementById("status").innerText="Image uploaded successfully!";
+}
+</script>
+</body>
+</html>
